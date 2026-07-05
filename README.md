@@ -6,42 +6,23 @@
 
 ## 功能
 
-- **Logcat 偵測** — 讀取 Roblox logcat 中的 `[BloxstrapRPC]` 資料，100% 準確辨識天氣
-- **Discord Webhook 通知** — 天氣變更時發送精美 Embed（天氣開始 / 天氣結束），包含天氣顏色、Roblox 縮圖、伺服器連結與運行時間
-- **Roblox 帳號偵測** — 自動從 logcat 擷取執行中的 Roblox 帳號，並在 Embed 顯示帳號（顯示名稱與 @使用者名稱）
-- **稀有天氣 @everyone** — 偵測到 Glitched、Dreamspace 或 Cyberspace 時自動 @everyone
+- **Logcat 偵測** — 讀取 Roblox logcat 中的 `[BloxstrapRPC]` 資料，準確辨識天氣
+- **Discord Webhook 通知** — 天氣變更時發送 Embed（天氣開始 / 天氣結束），包含天氣顏色、Roblox 縮圖、伺服器連結與運行時間
+- **稀有天氣 @everyone** — 偵測到 Glitched、Dreamspace 或 Cyberspace 時 @everyone
 - **天氣個別設定** — 可單獨開關每個天氣的通知；稀有天氣始終開啟，無法關閉
 - **自訂縮圖上傳** — 為任何天氣上傳自訂圖片，取代 Discord Embed 中的預設 Roblox 縮圖
-- **自動解析天氣縮圖** — 未設定自訂縮圖時，透過 Roblox Asset API 自動取得天氣圖片
 - **Webhook 測試按鈕** — 一鍵測試 Discord Webhook 是否正常運作
 - - **Eden 偵測（畫面辨識）** — 透過螢幕擷取 + 文字辨識（ML Kit OCR）偵測 Eden 過場動畫，偵測到時發送含截圖的 Discord 通知（Eden 不會寫入 logcat，僅能用畫面偵測）
 - **偵測紀錄** — 主頁即時顯示偵測到的天氣名稱與次數
 - **前景服務** — Roblox 開啟時持續在背景運行
 - **自動更新** — 檢查新版本並在應用內安裝
 
-## 支援天氣
-
-| 一般天氣 | 稀有天氣 |
-|---------|---------|
-| Corruption | Cyberspace |
-| Eggland | Dreamspace |
-| Heaven | Glitched |
-| Hell | |
-| Normal | |
-| Null | |
-| Rainy | |
-| Sand Storm | |
-| Snowy | |
-| Starfall | |
-| Windy | |
-
----
 
 ## 系統需求
 
 - Android 10+（API 29）
 - [Shizuku](https://shizuku.rikka.app/) — 僅需使用**一次**來授予 `READ_LOGS` 權限
-- 已啟用 [BloxstrapRPC](https://github.com/pizzaboxer/bloxstrap/wiki/Integrating-Bloxstrap-functionality-into-your-game) 的 Roblox（Sol's RNG 原生支援）
+- Roblox
 - 一個 Discord Webhook URL
 
 ## 安裝
