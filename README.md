@@ -29,7 +29,7 @@ Sol's RNG 的 Android 天氣 Macro。
 - 一個 Discord Webhook
 - Roblox 開著 Sol's RNG
 
-下載：[Releases](https://github.com/herrylai246-bit/Overture-Android-Macro-Releases/releases)  
+下載：[Releases](https://github.com/herrylai246-bit/Overture-Android-Macro-Public_Releases/releases)  
 檔名是 `Overture-Android-Macro-release.apk`。安裝時如果手機擋不明來源，打開就好。
 
 ---
