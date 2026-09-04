@@ -1,78 +1,106 @@
 # Overture哥のAndroid Macro
 
-**Sol's RNG Android 天氣偵測器** — 透過讀取 Roblox logcat 的 [BloxstrapRPC](https://github.com/pizzaboxer/bloxstrap/wiki/Integrating-Bloxstrap-functionality-into-your-game) 資料，在天氣變更時發送 Discord Webhook 通知。100% 準確，不使用 OCR，不截取螢幕。
+Sol's RNG 的 Android 天氣 Macro。
+
+天氣變了就丟 Discord。走 Roblox 自己寫進 logcat 的資料，所以不是 OCR、也不用一直截圖。Eden 除外，那個遊戲不會寫進 log，只能靠畫面抓。
+
+還在持續修穩定度跟各種手機相容，有問題再跟我講就好。
 
 ---
 
-## 功能
+## 它會幹嘛
 
-- **Logcat 偵測** — 讀取 Roblox logcat 中的 `[BloxstrapRPC]` 資料，準確辨識天氣
-- **Discord Webhook 通知** — 天氣變更時發送 Embed（天氣開始 / 天氣結束），包含天氣顏色、Roblox 縮圖、伺服器連結與運行時間
-- **稀有天氣 @everyone** — 偵測到 Glitched、Dreamspace 或 Cyberspace 時 @everyone
-- **天氣個別設定** — 可單獨開關每個天氣的通知；稀有天氣始終開啟，無法關閉
-- **自訂縮圖上傳** — 為任何天氣上傳自訂圖片，取代 Discord Embed 中的預設 Roblox 縮圖
-- **Webhook 測試按鈕** — 一鍵測試 Discord Webhook 是否正常運作
-- - **Eden 偵測（畫面辨識）** — 透過螢幕擷取 + 文字辨識（ML Kit OCR）偵測 Eden 過場動畫，偵測到時發送含截圖的 Discord 通知（Eden 不會寫入 logcat，僅能用畫面偵測）
-- **偵測紀錄** — 主頁即時顯示偵測到的天氣名稱與次數
-- **前景服務** — Roblox 開啟時持續在背景運行
-- **自動更新** — 檢查新版本並在應用內安裝
+- 天氣開始 / 結束推到 Discord
+- Glitched / Dreamspace / Cyberspace 會自動 `@everyone`
+- 盡量抓出目前是哪個 Roblox 帳號
+- 每個天氣可以單獨開關，也可以自己上傳縮圖
+- Eden 過場可以另外開（畫面辨識 + 截圖通知）
+- 主頁有偵測紀錄，App 裡可以測 Webhook、檢查更新
 
-
-## 系統需求
-
-- Android 10+（API 29）
-- [Shizuku](https://shizuku.rikka.app/) — 僅需使用**一次**來授予 `READ_LOGS` 權限
-- Roblox
-- 一個 Discord Webhook URL
-
-## 安裝
-
-1. 前往 [Releases 頁面](https://github.com/herrylai246-bit/Overture-Android-Macro-Public_Releases/releases)
-2. 下載最新的 `Overture-Android-Macro-release.apk`
-3. 在 Android 裝置上安裝 APK（可能需要允許安裝不明來源的應用程式）
-
-## 設定指南
-
-### 1. 安裝並啟動 Shizuku
-
-1. 從 Play Store 安裝 [Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)
-2. 開啟 Shizuku 並啟動服務（無線偵錯或 ADB 方式）
-3. 讓 Shizuku 在背景持續運行
-
-### 2. 設定 Macro
-
-1. 開啟 **Overture哥のAndroid Macro**
-2. 輸入你的 **Discord Webhook URL**
-3. 點擊 **測試 Webhook** 確認 Webhook 是否正常運作
-4. 輸入你的 **Roblox 伺服器連結**（會顯示在 Webhook 訊息中，方便其他人加入）
-5. 點擊 **天氣設定** 選擇要偵測的天氣，並為每個天氣上傳自訂縮圖
-6. 點擊 **設定 Shizuku 權限** — 僅需授權一次
-7. 點擊 **開始偵測**
-
-### 3. 完成！
-
-Macro 現在會：
-- 發送 **🟢 已開始** 狀態到你的 Discord Webhook
-- 即時監控 Roblox logcat 的天氣變更
-- 發送 **天氣開始** 和 **天氣結束** Embed，包含顏色、縮圖、伺服器連結與運行時間
-- 在 Embed 顯示目前執行中的 **Roblox 帳號**（顯示名稱與 @使用者名稱）
-- 偵測到稀有天氣（Glitched、Dreamspace、Cyberspace）時自動 @everyone
-- 在主頁即時顯示偵測紀錄
-- 停止時發送 **🔴 已停止** 狀態
+一般天氣：Corruption、Eggland、Heaven、Hell、Normal、Null、Rainy、Sand Storm、Snowy、Starfall、Windy  
+稀有：Cyberspace、Dreamspace、Glitched
 
 ---
 
-## 運作原理
+## 你需要這些
+
+- Android 9 以上
+- [Shizuku](https://shizuku.rikka.app/)
+- 一個 Discord Webhook
+- Roblox 開著 Sol's RNG
+
+下載：[Releases](https://github.com/herrylai246-bit/Overture-Android-Macro-Releases/releases)  
+檔名是 `Overture-Android-Macro-release.apk`。安裝時如果手機擋不明來源，打開就好。
+
+---
+
+## 設定
+
+1. 裝 [Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)，打開並啟動服務，讓它一直待在背景。
+2. 打開 Macro，貼上 Webhook，按一次「測試 Webhook」。
+3. 填私人伺服器連結（會出現在 Discord 訊息裡給別人點）。
+4. 想關某些天氣、或換縮圖的話，去「天氣設定」。
+5. 按「設定 Shizuku 權限」，再按「開始偵測」。
+6. 沒動靜就按「裝置診斷」，把內容複製出來再問我。
+
+開始後 Discord 會收到已開始。停的時候會再丟已停止，還有這次偵到哪些天氣。
+
+---
+
+## 模擬器
+
+部分模擬器很容易踩雷，請先看完：
+
+- Shizuku 一定要裝在**同一個**跑 Roblox 的實例裡
+- 設定 → Other → ADB debugging 選 **Enable remote connection**
+- **關掉 Eco Mode**。官方就是拿來把非前景實例降速的，Roblox 看起來還開著，天氣資料會突然停
+- 不要把那個實例最小化 / 暫停。多開的話，跑 Macro 的那一個留在前景
+- Macro 跟 Shizuku 都不要被省電殺掉
+
+如果只偵到幾個天氣然後整個沒了：打開裝置診斷，看 `Last Roblox line` / `Last RPC line`。  
+系統 log 還在跳、但 Roblox 那兩行停住，幾乎就是 Eco Mode 或日誌被擋。
+
+---
+
+## 小米 / vivo / OPPO 那些
+
+中國品牌手機很愛擋 log，所以：
+
+- 偵測期間 **Shizuku 不要關**
+- 小米如果 Shizuku 說 ADB 權限受限：開發人員選項打開「USB 偵錯（安全設定）」，再重開 Shizuku
+- vivo 如果完全讀不到 Roblox 紀錄：撥號盤打 `*#*#112#*#*`（有的機型是 `*#558#`），開「日誌 / Record Log」→ 一般 → 開始記錄
+
+App 裡有一個「OEM 日誌相容模式」，vivo 建議開著。
+
+---
+
+## 常見問題
+
+**Q: 為什麼要 Shizuku？拿掉不行嗎？**  
+A: 有些手機授權一次 `READ_LOGS` 之後可以拿掉。小米、vivo、LDPlayer 通常不行，偵測時要一直開著。
+
+**Q: 開始了但 Discord 沒東西？**  
+A: 先確認人在 Sol's RNG 裡面。再按裝置診斷。還沒進遊戲、Shizuku 死了、或日誌被系統丟掉，看起來都會像「沒反應」。
+
+**Q: Eden 呢？**  
+A: 跟天氣偵測是分開的。要給螢幕擷取權限，遊戲畫面也要看得到。只通知，不會幫你收。
+
+**Q: 我登入了 Roblox，然後 Macro 自己停了？**  
+A: 那是「伺服器類型偵測」。開了之後只會在你自己的私服跑；進到公開服或別人的私服就會停，避免誤報報。不想用就登出。
+
+**Q: 更新怎麼裝？**  
+A: App 裡按檢查更新。簽章不一樣的話會請你先移除舊版，設定通常還在。
+
+---
+
+## 它大概怎麼動
 
 ```
-Roblox → logcat [BloxstrapRPC] → LogcatBiomeReader → DetectionService → Discord Webhook
+Roblox 寫 [BloxstrapRPC] 進 logcat
+        ↓
+Shizuku 幫 Macro 讀 log
+        ↓
+天氣變了 → Discord
 ```
 
-
-1. Sol's RNG 將 RPC 資料寫入 Android logcat，標籤為 `[BloxstrapRPC]`
-2. 應用程式透過 `READ_LOGS` 權限（經由 Shizuku 授予）即時讀取 logcat
-3. 解析 JSON 資料，擷取天氣名稱和 Roblox Asset ID
-4. 從 Roblox 的遊戲加入紀錄擷取帳號 userId，並透過 Roblox API 解析為帳號名稱（顯示於 Embed）
-5. 檢查天氣個別設定 — 跳過已關閉的天氣，使用自訂縮圖（如有上傳）
-6. 未設定自訂縮圖時，透過 Roblox API 解析 Asset ID 為縮圖 URL
-7. 透過 Webhook 發送 Discord Embed
+Eden 不走這條，走畫面。
