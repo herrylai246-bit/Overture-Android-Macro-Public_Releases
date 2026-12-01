@@ -1,106 +1,39 @@
 # Overture哥のAndroid Macro
 
-Sol's RNG 的 Android 天氣 Macro。
+Overture哥のAndroid Macro 透過 Android 裝置上的 Roblox 遊戲紀錄追蹤 Sol's RNG 天氣，並將天氣變化傳送到 Discord。App 亦支援私人伺服器驗證、Sinister S.／P. 通知及獨立的 Eden 畫面偵測。
 
-天氣變了就丟 Discord。走 Roblox 自己寫進 logcat 的資料，所以不是 OCR、也不用一直截圖。Eden 除外，那個遊戲不會寫進 log，只能靠畫面抓。
+**[下載 Android v1.7.2 APK（官方更新伺服器）](https://macro.114514.hk/api/download/1795089425955-8eff1afbe75b-Overture-Android-Macro-v1.7.2.apk)** · [GitHub 版本紀錄](https://github.com/herrylai246-bit/Overture-Android-Macro-Public_Releases/releases)
 
-還在持續修穩定度跟各種手機相容，有問題再跟我講就好。
+## 安裝與更新
 
----
+- **首次安裝**：需要 Android 9 或以上、Roblox，以及一個可接收通知的 Discord Webhook。在手機下載並開啟上方 APK；如 Android 要求安裝權限，依畫面提示允許該下載來源安裝。
+- **已有舊版**：在 App 內按 **檢查更新**。目前更新伺服器提供 v1.7.2，GitHub Releases 最新列出 v1.7.0。從 GitHub 安裝後亦可在 App 內更新。
+- **使用模擬器**：請將 Macro、Roblox 和 Shizuku 安裝在同一個 Android 實例。APK 包含 ARM 32 位及 64 位元原生元件，模擬器需支援其中一種架構或相應的轉譯功能。
 
-## 它會幹嘛
+## 第一次使用
 
-- 天氣開始 / 結束推到 Discord
-- Glitched / Dreamspace / Cyberspace 會自動 `@everyone`
-- 盡量抓出目前是哪個 Roblox 帳號
-- 每個天氣可以單獨開關，也可以自己上傳縮圖
-- Eden 過場可以另外開（畫面辨識 + 截圖通知）
-- 主頁有偵測紀錄，App 裡可以測 Webhook、檢查更新
+1. 安裝並啟動 Shizuku，回到 Macro 按 **設定 Shizuku 權限**。看到可開始偵測的狀態後再繼續。若 App 提示此裝置需要保持 Shizuku 開啟，請在偵測期間讓服務繼續執行。[Shizuku 官方設定指南](https://shizuku.rikka.app/guide/setup/)
+2. 填入 **Discord Webhook 網址** 和 **伺服器連結**，按 **測試 Webhook**，確認訊息送達預期的頻道。伺服器連結會出現在通知中，請選擇適合分享該連結的頻道。
+3. 如只希望回報本人私服，在 **伺服器類型偵測（選用）** 按 **登入 Roblox**，使用擁有該私服的帳戶。
+4. 按 **開始偵測**，再開啟 Roblox 進入 Sol's RNG。之後可在 Macro 主頁查看偵測紀錄。
 
-一般天氣：Corruption、Eggland、Heaven、Hell、Normal、Null、Rainy、Sand Storm、Snowy、Starfall、Windy  
-稀有：Cyberspace、Dreamspace、Glitched
+## 偵測與通知
 
----
+| 功能 | 說明 |
+| --- | --- |
+| 天氣 | 記錄天氣的開始和結束。可在「天氣設定」選擇一般天氣通知及自訂縮圖。Glitched、Dreamspace 和 Cyberspace 會在 Discord 標註 `@everyone`。 |
+| Sinister S.／P. | Graveyard 或 Pumpkin Moon 持續滿 3 分鐘，而且 Roblox 紀錄仍在更新時，分別推斷 Sinister S. 或 Sinister P. 出現。兩種通知可分別開關，也可指定要標註的 Discord 使用者。 |
+| 私服驗證 | 開啟後，天氣及 Sinister 通知須等目前伺服器確認屬於登入帳戶才會發送。v1.7.2 可在私服驗證連續逾時三次並因此漏報天氣時，提醒一次指定的 Discord 使用者。 |
+| Eden | 在 Eden 區塊獨立啟動。請保持遊戲畫面可見，並依 App 提示授權螢幕擷取。偵測到過場時可發送 Discord 通知及截圖。 |
 
-## 你需要這些
+## 排解問題
 
-- Android 9 以上
-- [Shizuku](https://shizuku.rikka.app/)
-- 一個 Discord Webhook
-- Roblox 開著 Sol's RNG
+**Discord 收到測試訊息，但一直沒有天氣通知？** 開啟 **裝置診斷**，查看 `Last Roblox line` 和 `Last RPC line`。前者是最近讀到 Roblox 紀錄的時間，後者是最近讀到遊戲天氣訊息的時間。若兩者都停止更新，先確認 Shizuku 仍在執行、Roblox 仍在遊戲內。使用模擬器時，也請確認該實例沒有被暫停或受 Eco Mode 限制。
 
-下載：[Releases](https://github.com/herrylai246-bit/Overture-Android-Macro-Public_Releases/releases)  
-檔名是 `Overture-Android-Macro-release.apk`。安裝時如果手機擋不明來源，打開就好。
+**讀到天氣，但畫面顯示正在等待私服驗證？** 保持 Macro 偵測中，使用已登入的帳戶重新加入自己的私服，讓 App 取得新的入服紀錄。
 
----
+**部分手機一直讀不到 Roblox 紀錄？** 可在 App 內試用 **OEM 日誌相容模式**，再重新開始偵測。若仍有問題，回報時請附上 App 版本、Android 版本、手機或模擬器型號，以及問題發生時間。分享裝置診斷前，請先檢視內容並遮蔽私人連結及 Webhook 網址。
 
-## 設定
+## 鳴謝與相關專案
 
-1. 裝 [Shizuku](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)，打開並啟動服務，讓它一直待在背景。
-2. 打開 Macro，貼上 Webhook，按一次「測試 Webhook」。
-3. 填私人伺服器連結（會出現在 Discord 訊息裡給別人點）。
-4. 想關某些天氣、或換縮圖的話，去「天氣設定」。
-5. 按「設定 Shizuku 權限」，再按「開始偵測」。
-6. 沒動靜就按「裝置診斷」，把內容複製出來再問我。
-
-開始後 Discord 會收到已開始。停的時候會再丟已停止，還有這次偵到哪些天氣。
-
----
-
-## 模擬器
-
-部分模擬器很容易踩雷，請先看完：
-
-- Shizuku 一定要裝在**同一個**跑 Roblox 的實例裡
-- 設定 → Other → ADB debugging 選 **Enable remote connection**
-- **關掉 Eco Mode**。官方就是拿來把非前景實例降速的，Roblox 看起來還開著，天氣資料會突然停
-- 不要把那個實例最小化 / 暫停。多開的話，跑 Macro 的那一個留在前景
-- Macro 跟 Shizuku 都不要被省電殺掉
-
-如果只偵到幾個天氣然後整個沒了：打開裝置診斷，看 `Last Roblox line` / `Last RPC line`。  
-系統 log 還在跳、但 Roblox 那兩行停住，幾乎就是 Eco Mode 或日誌被擋。
-
----
-
-## 小米 / vivo / OPPO 那些
-
-中國品牌手機很愛擋 log，所以：
-
-- 偵測期間 **Shizuku 不要關**
-- 小米如果 Shizuku 說 ADB 權限受限：開發人員選項打開「USB 偵錯（安全設定）」，再重開 Shizuku
-- vivo 如果完全讀不到 Roblox 紀錄：撥號盤打 `*#*#112#*#*`（有的機型是 `*#558#`），開「日誌 / Record Log」→ 一般 → 開始記錄
-
-App 裡有一個「OEM 日誌相容模式」，vivo 建議開著。
-
----
-
-## 常見問題
-
-**Q: 為什麼要 Shizuku？拿掉不行嗎？**  
-A: 有些手機授權一次 `READ_LOGS` 之後可以拿掉。小米、vivo、LDPlayer 通常不行，偵測時要一直開著。
-
-**Q: 開始了但 Discord 沒東西？**  
-A: 先確認人在 Sol's RNG 裡面。再按裝置診斷。還沒進遊戲、Shizuku 死了、或日誌被系統丟掉，看起來都會像「沒反應」。
-
-**Q: Eden 呢？**  
-A: 跟天氣偵測是分開的。要給螢幕擷取權限，遊戲畫面也要看得到。只通知，不會幫你收。
-
-**Q: 我登入了 Roblox，然後 Macro 自己停了？**  
-A: 那是「伺服器類型偵測」。開了之後只會在你自己的私服跑；進到公開服或別人的私服就會停，避免誤報報。不想用就登出。
-
-**Q: 更新怎麼裝？**  
-A: App 裡按檢查更新。簽章不一樣的話會請你先移除舊版，設定通常還在。
-
----
-
-## 它大概怎麼動
-
-```
-Roblox 寫 [BloxstrapRPC] 進 logcat
-        ↓
-Shizuku 幫 Macro 讀 log
-        ↓
-天氣變了 → Discord
-```
-
-Eden 不走這條，走畫面。
+鳴謝 **multiscope** 與 **j.jaram** 帶來的開發靈感。電腦使用者可參閱 [Overture哥のMulti Macro Windows 版](https://github.com/herrylai246-bit/Overture-Multi-Macro#readme)。
